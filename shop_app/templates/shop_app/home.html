@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>vd cafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'shop_app/css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark" style="background-color: #3e2723;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"> vd cafe</a>
+        </div>
+    </nav>
+
+    <div class="hero-banner text-center mb-5">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Brewed to Perfection</h1>
+            <p class="lead">Start your morning right with our locally roasted, artisanal coffee blends.</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <h2 class="text-center mb-4" style="color: #5c3a21;">Our Classics</h2>
+        
+        <div class="row text-center">
+            {% for coffee in menu %}
+                <div class="col-md-4 mb-3">
+                    <div class="card p-4 coffee-card h-100">
+                        <h3 style="color: #d35400;">{{ coffee.name }}</h3>
+                        <h4 class="text-muted">₹{{ coffee.price }}</h4>
+                        <p>{{ coffee.description }}</p>
+                        <button class="btn btn-outline-dark mt-auto">Order Now</button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
